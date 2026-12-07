@@ -11,13 +11,13 @@
 <h1><a href="https://pytrio.com/">PyTRIO.skill</a></h1>
 
 
-> 让 Agent 正确使用 PyTRIO 写 SFT、Decision Model 决策模型、多模态推理与训练、Vision GRPO、GRPO、OPD、Search-R1、ReTool、OPSD、DAPO、GSPO、ALFWorld、自定义损失函数、DPO、推理和实验记录代码。
+> 让 Agent 使用 PyTRIO 写训练和推理代码，通过 `trio` CLI 管理工作区、提交批量推理，也可以用他人公开的权重开始自己的 SFT 或 RL。
 
 [![PyTRIO 官网](https://img.shields.io/badge/PyTRIO-官网-fc4547)](https://pytrio.cn/)
 [![PyTRIO Docs](https://img.shields.io/badge/PyTRIO-官方文档-ff6b57)](https://docs.pytrio.com)
 [![ModelScope Skill](https://img.shields.io/badge/ModelScope-Skill-624aff)](https://www.modelscope.cn/skills/SwanLab/pytrio-skill/summary)
 [![Agent Skill](https://img.shields.io/badge/Agent-Skill-7c3aed)](skills/pytrio-skill/SKILL.md)
-[![Skill Version](https://img.shields.io/badge/Skill-v0.2.4-7c3aed)](skills/pytrio-skill/SKILL.md)
+[![Skill Version](https://img.shields.io/badge/Skill-v0.2.5-7c3aed)](skills/pytrio-skill/SKILL.md)
 [![SwanLab](https://img.shields.io/badge/SwanLab-推荐记录工具-1f8f4c)](https://docs.swanlab.cn)
 [![License](https://img.shields.io/badge/License-MIT-d4a017)](LICENSE)
 
@@ -61,6 +61,8 @@ python -c 'from importlib.metadata import version; print(version("pytrio"))'
 
 如果项目已经通过 `pyproject.toml`、requirements 或 lockfile 固定版本，应尊重项目依赖，不要强制升级，并以已安装版本的 API 签名为准。
 
+安装 SDK 后即可使用 `trio` 命令。运行 `trio --help` 查看子命令。
+
 ## 内容
 
 ```text
@@ -69,6 +71,8 @@ skills/
     ├── SKILL.md
     ├── references/
     │   ├── doc-index.md
+    │   ├── cli.md
+    │   ├── checkpoints.md
     │   ├── sft.md
     │   ├── decision-model.md
     │   ├── vision.md
@@ -85,6 +89,7 @@ skills/
     │   └── chat-huanhuan.md
     └── examples/
         ├── quickstart_sft.py
+        ├── sft_from_public_checkpoint.py
         ├── chat-huanhuan.py
         ├── chat-huanhuan-async.py
         ├── sft-distill-conversation.py
@@ -101,6 +106,8 @@ skills/
 |---|---|
 | `SKILL.md` | 轻量入口和任务路由，告诉 Agent 应该先读哪一种训练或 Agentic RL 能力说明 |
 | `references/doc-index.md` | PyTRIO 官方 Markdown 文档和本地示例索引 |
+| `references/cli.md` | 用 CLI 查询模型和工作区权重、管理文件、提交批量推理和下载结果 |
+| `references/checkpoints.md` | 分享 Train 与 Sampler、基于公开权重训练或推理、恢复优化器 |
 | `references/sft.md` | SFT 数据构造、assistant-only loss mask、同步/异步训练模式 |
 | `references/decision-model.md` | Decision Model / PyTRIO-Jev、marker 稀疏监督、候选概率推理、温度校准与评测 |
 | `references/vision.md` | PyTRIO 0.2.7+ 图文 chunks、`ImageChunk.expected_tokens`、多模态 SFT 与 Vision GRPO 对齐 |
@@ -116,6 +123,7 @@ skills/
 | `references/dpo.md` | DPO chosen/rejected 偏好训练、reference logprob、pairwise loss |
 | `references/chat-huanhuan.md` | Chat-甄嬛案例、同步/异步 SFT、SwanLab 记录模式 |
 | `examples/quickstart_sft.py` | 最小 SFT 训练、保存权重、推理示例 |
+| `examples/sft_from_public_checkpoint.py` | 从公开 Train 加载权重，用自己的问答更新一步并保存 Train 和 Sampler |
 | `examples/chat-huanhuan.py` | 带 SwanLab 记录的同步 SFT 示例 |
 | `examples/chat-huanhuan-async.py` | 带 SwanLab 记录的异步 SFT 示例 |
 | `examples/sft-distill-conversation.py` | 多轮对话 SFT 蒸馏示例 |
@@ -128,6 +136,11 @@ skills/
 | `examples/dpo-hh-rlhf.py` | DPO / HH-RLHF / custom loss 示例 |
 
 ## 示例
+
+### CLI 与公开权重
+
+- **“列出我的工作区里可以继续训练的权重。”** 用 `trio --format json checkpoint list` 查询，筛选 `checkpoint_type` 为 `training` 的记录。[CLI 用法](skills/pytrio-skill/references/cli.md)
+- **“从这个公开权重开始，用我的问答样本做 SFT。”** 把 Train 权重的分享链接和问答样本发给 Agent。示例从公开权重训练一步，分别保存续训和推理用的权重。[公开权重用法](skills/pytrio-skill/references/checkpoints.md) · [单步训练示例](skills/pytrio-skill/examples/sft_from_public_checkpoint.py)
 
 ### SFT
 

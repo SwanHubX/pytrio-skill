@@ -1,6 +1,6 @@
 # PyTRIO 官方文档索引
 
-写 PyTRIO 代码时，先看本地 examples 能不能解决问题；示例覆盖不了或需要确认 API 细节时，再读取官方文档。
+按任务查找本地示例、能力说明和官方文档。
 
 ## 本地示例代码
 
@@ -9,6 +9,7 @@
 | 示例 | 适用场景 | 重点参考 |
 |---|---|---|
 | `examples/quickstart_sft.py` | 最小 SFT、第一次跑通训练、保存权重后推理 | `Datum` 构造、prompt masking、`forward_backward`、`optim_step`、`save_weights_for_sampler` |
+| `examples/sft_from_public_checkpoint.py` | 用他人公开的 Train 权重开始 SFT | 加载权重、更新一步、保存新的 Train 和 Sampler |
 | `examples/chat-huanhuan.py` | 真实角色微调、同步 SFT、SwanLab 记录 | JSON 数据集处理、chat template、逐 batch 记录 loss、训练前后推理对比 |
 | `examples/chat-huanhuan-async.py` | 异步 SFT、异步提交 batch、异步记录 SwanLab | `forward_backward_async`、`optim_step_async`、`asyncio.create_task`、后台 loss 计算和日志记录 |
 | `examples/sft-distill-conversation.py` | 多轮对话 SFT 蒸馏、conversation-mask | assistant-only loss mask、reasoning 数据过滤、多轮 ChatML 拼接 |
@@ -26,6 +27,8 @@
 
 | 能力 | 本地说明 |
 |---|---|
+| CLI、工作区资源和批量推理 | `references/cli.md` |
+| 公开权重、推理、续训和 Train 转 Sampler | `references/checkpoints.md` |
 | SFT | `references/sft.md` |
 | Decision Model / PyTRIO-Jev / 固定候选决策 | `references/decision-model.md` |
 | 多模态推理 / 多模态 SFT / Vision GRPO | `references/vision.md` |
@@ -61,7 +64,7 @@
 - 写推理时，读取推理、SamplingClient、SamplingParams 和 ModelInput。
 - 接入数据集时，读取 HuggingFace datasets 和训练文档。
 - 做角色微调、同步/异步 SFT 或 SwanLab 训练记录时，先参考 `examples/chat-huanhuan.py` 与 `examples/chat-huanhuan-async.py`，再读取 Chat-甄嬛说明。
-- 训练后要用 OpenAI SDK 部署时，先保存权重，再读取 OpenAI 兼容 API。
+- 用训练结果调用 OpenAI 兼容接口时，将 Sampler 路径传给 `model`。从 Train 导出 Sampler 见 `references/checkpoints.md`。
 - 核对 SDK 版本变更、新特性或 API 调整时，读更新日志（`https://docs.pytrio.com/changelog`）。
 - 如果某个页面 404 或看起来过期，先查 `https://docs.pytrio.com/llms.txt` 的页面清单，再按上面的 URL 规则推导 Markdown 路径。
 
@@ -74,7 +77,8 @@
 ```text
 https://docs.pytrio.com/guide/<route>      # 指南，含 get-started / advanced / resources 子目录
 https://docs.pytrio.com/api/<Name>         # API
-https://docs.pytrio.com/examples/<name>    # 案例
+https://docs.pytrio.com/api/cli/<command>  # CLI 总览与各组命令
+https://docs.pytrio.com/examples/<group>/<name>  # SFT、RL、Agentic RL 案例
 https://docs.pytrio.com/changelog          # 更新日志（仅可视化页面，无 Markdown）
 ```
 
@@ -87,9 +91,10 @@ https://docs.pytrio.com/changelog          # 更新日志（仅可视化页面�
 | `/guide/advanced/openai` | `advanced/openai/content.md` |
 | `/guide/resources/prefill-cache` | `resources/prefill-cache/content.md` |
 | `/api/ServiceClient` | `api/ServiceClient/content.md` |
-| `/examples/grpo` | `example/grpo/content.md` |
+| `/api/cli/checkpoint` | `api/cli/checkpoint/content.md` |
+| `/examples/rl/grpo` | `example/rl/grpo/content.md` |
 
-即：`get-started/`、`advanced/`、`resources/` 子目录在 Markdown 里去掉 `guide/` 前缀；普通指南页保留 `guide/`；案例页 `examples/` 在 Markdown 里是单数 `example/`。
+普通指南页的 Markdown 路径保留 `guide/`，其中 `get-started/`、`advanced/` 和 `resources/` 三个子目录去掉 `guide/` 前缀。案例页用单数 `example/` 并保留分类目录 `sft/`、`rl/` 或 `agentic-rl/`。
 
 需要全站目录或页面 404 时，读 `https://docs.pytrio.com/llms.txt`（带描述的页面清单）或 `https://docs.pytrio.com/sitemap.xml`。
 
@@ -120,15 +125,19 @@ https://docs.pytrio.com/changelog          # 更新日志（仅可视化页面�
 
 | 主题 | Markdown 链接 |
 |---|---|
-| 环境变量配置 | https://docs.pytrio.com/docs/content/advanced/configuration/content.md |
+| 命令行工具 | https://docs.pytrio.com/docs/content/advanced/cli/content.md |
 | OpenAI 兼容 API | https://docs.pytrio.com/docs/content/advanced/openai/content.md |
-| HuggingFace datasets | https://docs.pytrio.com/docs/content/advanced/datasets/content.md |
+| 批量推理（Batch API） | https://docs.pytrio.com/docs/content/advanced/batch/content.md |
+| 将 Train 权重转为 Sampler | https://docs.pytrio.com/docs/content/advanced/train_to_sampler/content.md |
+| 权重本地部署 | https://docs.pytrio.com/docs/content/advanced/local_deployment/content.md |
 | 计算 logprobs | https://docs.pytrio.com/docs/content/advanced/compute_logprobs/content.md |
 
 ### 更多资源
 
 | 主题 | 链接 |
 |---|---|
+| HuggingFace datasets 数据加载 | https://huggingface.co/docs/datasets/en/loading （Hugging Face 官方指南） |
+| 权重公开与分享 | https://docs.pytrio.com/changelog/2026-12-05%20public%20weights |
 | Prefill、Cache、Sample 与 Train | https://docs.pytrio.com/docs/content/resources/prefill-cache/content.md |
 | 时钟周期 | https://docs.pytrio.com/docs/content/resources/clock-cycle/content.md |
 | 模型列表 | https://pytrio.cn/home/pricing （外链，无 Markdown） |
@@ -147,20 +156,38 @@ https://docs.pytrio.com/changelog          # 更新日志（仅可视化页面�
 | `trio.ModelInput` | https://docs.pytrio.com/docs/content/api/ModelInput/content.md |
 | `trio.AdamParams` | https://docs.pytrio.com/docs/content/api/AdamParams/content.md |
 | `trio.SamplingParams` | https://docs.pytrio.com/docs/content/api/SamplingParams/content.md |
+| `trio.types.TensorData` | https://docs.pytrio.com/docs/content/api/TensorData/content.md |
+| `trio.types.APIFuture` | https://docs.pytrio.com/docs/content/api/APIFuture/content.md |
+| 错误处理与异常体系 | https://docs.pytrio.com/docs/content/api/Errors/content.md |
+| 环境变量配置 | https://docs.pytrio.com/docs/content/api/configuration/content.md |
+
+## CLI 页面
+
+| 命令 | 官方 Markdown |
+|---|---|
+| `trio` 总览、输出格式、退出码 | https://docs.pytrio.com/docs/content/api/cli/trio/content.md |
+| `trio login` | https://docs.pytrio.com/docs/content/api/cli/login/content.md |
+| `trio status` | https://docs.pytrio.com/docs/content/api/cli/status/content.md |
+| `trio logout` | https://docs.pytrio.com/docs/content/api/cli/logout/content.md |
+| `trio profile` | https://docs.pytrio.com/docs/content/api/cli/profile/content.md |
+| `trio model` | https://docs.pytrio.com/docs/content/api/cli/model/content.md |
+| `trio checkpoint` | https://docs.pytrio.com/docs/content/api/cli/checkpoint/content.md |
+| `trio file` | https://docs.pytrio.com/docs/content/api/cli/file/content.md |
+| `trio batch` | https://docs.pytrio.com/docs/content/api/cli/batch/content.md |
 
 ## 案例
 
 | 案例 | Markdown 链接 |
 |---|---|
-| Chat-甄嬛 | https://docs.pytrio.com/docs/content/example/chat_huanhuan/content.md |
-| Decision Model / PyTRIO-Jev | https://docs.pytrio.com/docs/content/example/decision-model-jev/content.md |
-| GSM8K | https://docs.pytrio.com/docs/content/example/gsm8k/content.md |
-| GRPO | https://docs.pytrio.com/docs/content/example/grpo/content.md |
-| Vision GRPO | https://docs.pytrio.com/docs/content/example/vision-grpo/content.md |
-| On-Policy Distillation | https://docs.pytrio.com/docs/content/example/opd/content.md |
-| Search-R1 | https://docs.pytrio.com/docs/content/example/search-r1/content.md |
-| On-Policy Self-Distillation | https://docs.pytrio.com/docs/content/example/opsd/content.md |
-| DPO | https://docs.pytrio.com/docs/content/example/dpo/content.md |
+| Chat-甄嬛 | https://docs.pytrio.com/docs/content/example/sft/chat_huanhuan/content.md |
+| Decision Model / PyTRIO-Jev | https://docs.pytrio.com/docs/content/example/sft/decision-model-jev/content.md |
+| GSM8K | https://docs.pytrio.com/docs/content/example/rl/gsm8k/content.md |
+| GRPO | https://docs.pytrio.com/docs/content/example/rl/grpo/content.md |
+| Vision GRPO | https://docs.pytrio.com/docs/content/example/rl/vision-grpo/content.md |
+| On-Policy Distillation | https://docs.pytrio.com/docs/content/example/rl/opd/content.md |
+| Search-R1 | https://docs.pytrio.com/docs/content/example/agentic-rl/search-r1/content.md |
+| On-Policy Self-Distillation | https://docs.pytrio.com/docs/content/example/rl/opsd/content.md |
+| DPO | https://docs.pytrio.com/docs/content/example/rl/dpo/content.md |
 
 ## 多文件完整案例
 
