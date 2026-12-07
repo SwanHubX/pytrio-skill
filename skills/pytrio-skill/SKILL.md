@@ -1,8 +1,8 @@
 ---
 name: pytrio-skill
-description: 使用 PyTRIO 编写、调试或解释远程大模型训练与推理代码。用户提到 pytrio、TRIO、PyTRIO SDK、ServiceClient、TrainingClient、SamplingClient、LoRA 训练、SFT、异步 SFT、PyTRIO-Jev、PyTRIO Decision Model 决策模型、多模态推理、多模态训练、Vision GRPO、视觉 RLVR、ImageChunk、RL、GRPO、OPD、Search-R1、ReTool、DAPO、GSPO、ALFWorld、TextWorld、Agentic RL、OPSD、On-Policy Self-Distillation、DPO、custom loss、自定义损失函数、forward_backward_custom、forward_backward_custom_async、工具调用强化学习、HuggingFace datasets、PyTRIO OpenAI 兼容 API、SwanLab 训练记录、权重保存、checkpoint 或远程 LLM 后训练时使用。
+description: 使用 PyTRIO 编写、调试或解释远程大模型训练与推理代码，使用 trio CLI 管理工作区、文件与批量推理，分享或复用公开权重进行推理、SFT 和续训。用户提到 pytrio、TRIO、PyTRIO SDK、ServiceClient、TrainingClient、SamplingClient、LoRA 训练、SFT、异步 SFT、PyTRIO-Jev、PyTRIO Decision Model 决策模型、多模态推理、多模态训练、Vision GRPO、视觉 RLVR、ImageChunk、RL、GRPO、OPD、Search-R1、ReTool、DAPO、GSPO、ALFWorld、TextWorld、Agentic RL、OPSD、On-Policy Self-Distillation、DPO、custom loss、自定义损失函数、forward_backward_custom、forward_backward_custom_async、工具调用强化学习、HuggingFace datasets、PyTRIO OpenAI 兼容 API、SwanLab 训练记录、权重保存、checkpoint 或远程 LLM 后训练时使用。
 metadata:
-  version: "0.2.4"
+  version: "0.2.5"
 ---
 
 # PyTRIO Skill
@@ -41,17 +41,17 @@ PyTRIO 代码通常由本地 Python 负责数据准备、训练循环和实验�
 ## 使用顺序
 
 1. 先按“安装与更新”确认项目使用的 PyTRIO SDK 版本；未锁定依赖时建议使用最新版，已锁定时尊重项目版本。
-2. 判断任务类型：SFT、Decision Model、多模态推理/训练、Vision GRPO、GRPO、OPD、Search-R1、ReTool、OPSD、DAPO、GSPO、ALFWorld、custom loss、DPO、推理/保存权重，或 API 调试。
-3. 按任务路由读取对应 reference 和 example；不要一开始展开全部官方文档。
-4. 示例能覆盖时，按示例替换数据集、prompt、reward、teacher/student 模型、超参数和 SwanLab 配置。
-5. 示例覆盖不了、API 行为不确定、报错难定位，或需要 checkpoint/OpenAI 兼容 API 等细节时，再读 `references/doc-index.md`，根据任务打开对应官方 Markdown 文档。
-6. 若官方文档和本地 SDK 行为不一致，先检查已安装 SDK 签名或写最小复现，再给最终代码。
+2. 按下表选择任务入口。工作区查询和批量推理读 CLI 指南，公开权重按详情页的 Train 或 Sampler 类型选择加载方式。
+3. 写训练代码时，从对应示例替换数据集、prompt、reward、模型、超参数和 SwanLab 配置。
+4. 查询参数、返回值或错误时，从 `references/doc-index.md` 打开对应的官方文档，按项目安装的 SDK 签名核对。
 
 ## 任务路由
 
 | 用户任务 | 读取内容 |
 |---|---|
-| 安装、登录、第一次训练或推理 | `references/doc-index.md` -> 快速开始 |
+| 安装 SDK、第一次训练或推理 | `references/doc-index.md` -> 快速开始 |
+| 登录、查看 Workspace、切换 profile、查询可训练或可采样的模型 | `references/cli.md` |
+| 列出或下载 checkpoint、管理文件、用 JSONL 提交和查询批量推理 | `references/cli.md` |
 | 编写简单 SFT 训练代码 | `references/sft.md`；`examples/quickstart_sft.py` |
 | 编写角色 SFT 或 Chat-甄嬛类微调 | `references/sft.md`；`references/chat-huanhuan.md`；`examples/chat-huanhuan.py` |
 | 编写异步 SFT 或异步记录 SwanLab | `references/sft.md`；`examples/chat-huanhuan-async.py` |
@@ -72,8 +72,9 @@ PyTRIO 代码通常由本地 Python 负责数据准备、训练循环和实验�
 | 编写 DPO / preference training | `references/custom-loss.md`；`references/dpo.md`；`examples/dpo-hh-rlhf.py` |
 | 接入 HuggingFace datasets | `references/doc-index.md` -> HuggingFace datasets |
 | 编写推理或采样代码 | `references/doc-index.md` -> 推理、SamplingClient、SamplingParams |
-| 保存用于推理的权重 | `references/doc-index.md` -> 训练、TrainingClient、保存权重、继续训练、下载权重 |
-| 从 checkpoint 恢复训练 | `references/doc-index.md` -> 保存权重、继续训练、ServiceClient、TrainingClient |
+| 保存或公开权重、用他人公开的 Sampler 推理、将 Train 转为 Sampler | `references/checkpoints.md` |
+| 基于公开 Train 开始新一轮 SFT / RL | `references/checkpoints.md`；SFT 见 `examples/sft_from_public_checkpoint.py` |
+| 从 Train checkpoint 恢复模型和优化器 | `references/checkpoints.md` -> 恢复优化器 |
 | 使用 OpenAI 兼容 API | `references/doc-index.md` -> OpenAI API |
 | 配置环境变量 / 排查登录或 endpoint 问题 | `references/doc-index.md` -> 环境变量配置 |
 | 查询 PyTRIO 版本更新 / 新特性 / API 变更 | `references/doc-index.md` -> 更新日志 |
@@ -82,8 +83,8 @@ PyTRIO 代码通常由本地 Python 负责数据准备、训练循环和实验�
 ## 核心规则
 
 - 使用 `import pytrio as trio` 导入。
-- 创建 client 前先用 `trio login` 或 `trio login -k <API_KEY>` 完成认证。CLI 命令是 `trio`，不是 `pytrio`。
-- 使用 `trio.ServiceClient()` 作为主入口。
+- 安装 `pytrio` 后用 `trio` 调用 CLI。交互登录用 `trio login`，脚本可直接读取进程环境中的 `PYTRIO_API_KEY`。用 `trio status` 核验当前身份和 Workspace。
+- 用 `trio.ServiceClient()` 创建训练或采样客户端。在 Python 中管理文件、批量任务或下载 checkpoint 时可直接使用 `with trio.RestClient() as rest:`。
 - 纯文本 `Datum.model_input` 和 `SamplingClient.sample(prompt=...)` 使用 `trio.ModelInput.from_ints(...)`；多模态输入显式构造包含文本与图片 chunk 的 `trio.ModelInput(chunks=[...])`。
 - 采样参数传 `trio.SamplingParams(...)` 对象，不要传普通 dict。
 - 同步远程调用通常返回 future，需要调用 `.result()` 取得结果。
@@ -111,7 +112,7 @@ PyTRIO 代码通常由本地 Python 负责数据准备、训练循环和实验�
 - Custom loss 回调中不要采样、访问网络或调用其他 PyTRIO client。异步版第一次 `await` 返回 `APIFuture`，第二次 `await` 才等待远程任务完成。
 - DPO 使用 `forward_backward_custom(data, loss_fn)` 完成 pairwise objective；不要用 `cross_entropy` 或 `importance_sampling` 代替。
 - DPO batch 保持 `[chosen_0, rejected_0, chosen_1, rejected_1, ...]` 顺序，reference logprobs 要提前计算并通过闭包传给 custom loss。
-- 推理用权重保存使用 `save_weights_for_sampler()`；完整断点续训使用 `save_state()`。
+- 用 `save_state()` 保存可继续训练的 Train checkpoint，用 `save_weights_for_sampler()` 保存推理用的 Sampler。使用公开权重时，从详情页复制 `trio://` 路径，按 `references/checkpoints.md` 选择加载方法。
 - 模型名优先使用当前官方文档或 `client.get_supported_models()` 返回值，不要硬编码旧模型名。
 - 训练脚本建议默认接入 SwanLab。SFT 记录 loss；Decision Model 记录按监督位置归一化的 loss、supervised tokens，并单独评测 Accuracy、ECE、Brier；Vision GRPO 记录 reward、format rate、degenerate group 比例、completion 长度和 trainer metrics；GRPO 记录 reward、degenerate group 比例和 trainer metrics；OPD/OPSD 记录 reverse KL、completion token 数和 trainer metrics；Search-R1 记录 format、search success/error、turns 和 search calls；ReTool 记录 tool-call、sandbox 与轨迹指标；DAPO 记录候选/有效组、token 利用率和 refill 时间；GSPO 记录 sequence ratio、clip 与原始分母；ALFWorld 记录成功率、非法动作、环境步数和 prefill/训练成本；DPO 记录 loss、accuracy、margin、chosen/rejected reward。
 

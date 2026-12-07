@@ -19,7 +19,7 @@
 PyTRIO 从 `0.2.7` 开始支持本文件中的图像输入、多模态推理与训练接口。先检查项目实际安装或锁定的版本；低于 `0.2.7` 时不要生成 `ImageChunk` 代码并声称可运行。
 
 - 官方多模态指南：https://docs.pytrio.com/docs/content/guide/vision/content.md
-- 官方 Vision GRPO 案例：https://docs.pytrio.com/docs/content/example/vision-grpo/content.md
+- 官方 Vision GRPO 案例：https://docs.pytrio.com/docs/content/example/rl/vision-grpo/content.md
 - Skill 单文件训练示例：`examples/vision-grpo.py`
 - GeoQA 最新源码：https://github.com/datawhalechina/agentic-rl-lab/tree/main/experiments/vision-grpo
 - 本 Skill 核对版本：https://github.com/datawhalechina/agentic-rl-lab/tree/cc59b115/09-vision-grpo
