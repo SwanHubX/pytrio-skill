@@ -26,6 +26,8 @@ PyTRIO 把 LLM 后训练丢到云端执行，你只需要写数据、算法和�
 
 这个 Skill 会让 Claude Code、Codex 等 Agent 先按任务读取 SFT、Decision Model、多模态与 Vision GRPO、GRPO、OPD、Search-R1、ReTool、OPSD、DAPO、GSPO、ALFWorld、Custom Loss、DPO 的本地能力说明，再参考内置示例或完整项目生成代码，避免把 PyTorch / HuggingFace 的习惯误套到 PyTRIO 上。
 
+PyTRIO 也支持 **Harness RL**。在 SWE-Gym 案例中，Codex 在 Docker 里修复真实仓库的 issue，Rondo-RL 收集多轮交互并给补丁打分，PyTRIO 用 GRPO 更新驱动 Codex 的模型。[Skill 指南](skills/pytrio-skill/references/swegym.md) · [官方案例](https://docs.pytrio.com/examples/agentic-rl/swegym)
+
 Medical OPD、Search-R1、OPSD、ReTool、DAPO、GSPO、ALFWorld、Vision GRPO 和 PyTRIO-Jev 的多文件案例来自 [agentic-rl-lab](https://github.com/datawhalechina/agentic-rl-lab)。Skill 保留源码链接与固定 commit 链接，方便在最新版实现和核对版本之间切换。
 
 [安装](#安装) · [内容](#内容) · [示例](#示例) · [SwanLab 记录](#swanlab-记录) · [打包](#打包)

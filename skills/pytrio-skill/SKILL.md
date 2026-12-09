@@ -1,6 +1,6 @@
 ---
 name: pytrio-skill
-description: 使用 PyTRIO 编写、调试或解释远程大模型训练与推理代码，使用 trio CLI 管理工作区、文件与批量推理，分享或复用公开权重进行推理、SFT 和续训。用户提到 pytrio、TRIO、PyTRIO SDK、ServiceClient、TrainingClient、SamplingClient、LoRA 训练、SFT、异步 SFT、PyTRIO-Jev、PyTRIO Decision Model 决策模型、多模态推理、多模态训练、Vision GRPO、视觉 RLVR、ImageChunk、RL、GRPO、OPD、Search-R1、ReTool、DAPO、GSPO、ALFWorld、TextWorld、Agentic RL、OPSD、On-Policy Self-Distillation、DPO、custom loss、自定义损失函数、forward_backward_custom、forward_backward_custom_async、工具调用强化学习、HuggingFace datasets、PyTRIO OpenAI 兼容 API、SwanLab 训练记录、权重保存、checkpoint 或远程 LLM 后训练时使用。
+description: 使用 PyTRIO 编写、调试或解释远程大模型训练与推理代码，使用 trio CLI 管理工作区、文件与批量推理，分享或复用公开权重进行推理、SFT 和续训。用户提到 pytrio、TRIO、PyTRIO SDK、ServiceClient、TrainingClient、SamplingClient、LoRA 训练、SFT、异步 SFT、PyTRIO-Jev、PyTRIO Decision Model 决策模型、多模态推理、多模态训练、Vision GRPO、视觉 RLVR、ImageChunk、RL、GRPO、OPD、Search-R1、ReTool、DAPO、GSPO、ALFWorld、TextWorld、Harness RL、SWE-Gym、Rondo-RL、Agentic RL、OPSD、On-Policy Self-Distillation、DPO、custom loss、自定义损失函数、forward_backward_custom、forward_backward_custom_async、工具调用强化学习、HuggingFace datasets、PyTRIO OpenAI 兼容 API、SwanLab 训练记录、权重保存、checkpoint 或远程 LLM 后训练时使用。
 metadata:
   version: "0.2.5"
 ---
@@ -32,6 +32,7 @@ PyTRIO 代码通常由本地 Python 负责数据准备、训练循环和实验�
 - OPSD：同一初始模型的 Student / privileged Teacher、自轨迹逐 token reverse-KL。
 - DAPO：Dynamic Sampling、Clip-Higher、token mean、Soft Overlong、自定义 PPO loss。
 - GSPO：序列级重要性比率、序列级裁剪、`forward_backward_custom`。
+- Harness RL / SWE-Gym：用 Codex 在独立仓库环境中修复 issue，根据补丁测试结果，用 GRPO 更新驱动 harness 的模型。
 - ALFWorld：同游戏独立环境、长轨迹工具交互、终局 reward、PPO 更新。
 - Custom loss：本地 PyTorch objective、闭包元数据、`forward_backward_custom` / async 和 surrogate gradient。
 - DPO：chosen/rejected 偏好数据、reference logprob、pairwise custom loss。
@@ -67,6 +68,7 @@ PyTRIO 代码通常由本地 Python 负责数据准备、训练循环和实验�
 | 编写 OPSD / On-Policy Self-Distillation / privileged teacher | `references/opsd.md`；完整项目读取其中的源码目录 |
 | 编写 DAPO / Dynamic Sampling / Clip-Higher / Soft Overlong | `references/dapo.md`；完整项目读取其中的源码目录 |
 | 编写 GSPO / sequence-level ratio / sequence clipping | `references/gspo.md`；完整项目读取其中的源码目录 |
+| 将编码 harness 接入 RL / 使用 Codex、Rondo-RL 做 SWE-Gym 训练 | `references/swegym.md` |
 | 编写 ALFWorld / TextWorld / 长轨迹环境 Agentic RL | `references/alfworld.md`；完整项目读取其中的源码目录 |
 | 编写通用自定义损失函数 / `forward_backward_custom` / async | `references/custom-loss.md` |
 | 编写 DPO / preference training | `references/custom-loss.md`；`references/dpo.md`；`examples/dpo-hh-rlhf.py` |

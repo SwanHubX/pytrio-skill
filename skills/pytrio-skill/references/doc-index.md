@@ -39,6 +39,7 @@
 | OPSD / On-Policy Self-Distillation | `references/opsd.md` |
 | DAPO / Dynamic Sampling | `references/dapo.md` |
 | GSPO / sequence-level policy optimization | `references/gspo.md` |
+| Harness RL / SWE-Gym / Codex | [官方案例](https://docs.pytrio.com/examples/agentic-rl/swegym) · `references/swegym.md` |
 | ALFWorld / TextWorld Agentic RL | `references/alfworld.md` |
 | Custom loss / `forward_backward_custom` | `references/custom-loss.md` |
 | DPO / preference training | `references/dpo.md` |
