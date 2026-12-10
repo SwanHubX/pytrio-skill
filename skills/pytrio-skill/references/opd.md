@@ -120,8 +120,8 @@ IDT-OPD:
 
 保存产物要区分：
 
-- `sampler_weights`：推理、评测或作为冻结 Teacher；
-- `training_state`：恢复可训练 Student 并继续优化。
+- `sampler_weights`：推理、评测、作为冻结 Teacher，或在 SDK v0.2.12 起用新优化器初始化 Student；
+- `training_state`：恢复 Student 权重，也可一并恢复原优化器状态。
 
 多 Teacher 场景仍要求每个 Teacher 只对 Student 当前 rollout 的同一组 completion token 打分。不同 Teacher 可以使用不同 prompt，但 tokenizer 和 completion token IDs 必须兼容。
 
@@ -148,5 +148,5 @@ IDT-OPD:
 - 不要把 prompt 区间设为非零 advantage。
 - `sampler_refresh_steps` 过大时，rollout 会偏离当前 student；默认每步刷新最稳。
 - teacher 和 student tokenizer/chat template 不一致时，先确认 token 对齐再训练。
-- 不要把 `sampler_weights` 当作可续训 state，也不要把 `training_state` 直接传给推理 client。
+- 从 Sampler 开始下一阶段训练用 `create_training_client_from_state`；需要恢复原优化器时，将 Train 路径传给 `create_training_client_from_state_with_optimizer`。推理 client 使用 Sampler 路径。
 - 多 Teacher 交替训练时不要只看最后 checkpoint；分别评估各能力并根据目标做 early stopping。

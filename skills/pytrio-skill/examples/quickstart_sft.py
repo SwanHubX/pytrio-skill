@@ -1,7 +1,7 @@
 """最小 PyTRIO SFT 快速开始示例。
 
 运行前准备：
-    pip install pytrio transformers modelscope numpy
+    pip install "pytrio>=0.2.12" transformers modelscope numpy
     trio login
 
 这个脚本使用三条玩具样本做 SFT，保存用于推理的 LoRA 权重，
@@ -19,6 +19,8 @@ base_model = "Qwen/Qwen3.6-27B"
 training_client = service_client.create_lora_training_client(
     base_model=base_model,
     rank=32,
+    display_name="what-is-pytrio-sft",
+    description="用三条 PyTRIO 问答做 SFT，对比微调前后的回答。",
 )
 
 # 3. 数据集：让 LLM 答对什么是 PyTRIO

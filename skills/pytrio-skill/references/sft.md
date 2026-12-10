@@ -2,6 +2,8 @@
 
 当用户要做监督微调、角色微调、多轮对话蒸馏、assistant-only loss mask、同步/异步 SFT 或 SwanLab 训练记录时，先读本文件。固定候选决策与 PyTRIO-Jev 的稀疏位置监督读取 `references/decision-model.md`。
 
+创建 SFT 任务时，建议填写可选的 `display_name` 和 `description`，记录任务名称、数据和训练目的。使用这两个参数或设置 LoRA `rank=128` 需要 SDK v0.2.12 或更高版本。
+
 ## 推荐示例
 
 | 场景 | 示例 |

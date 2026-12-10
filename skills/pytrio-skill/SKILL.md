@@ -16,6 +16,10 @@ PyTRIO 是远程大模型后训练和推理服务的 Python SDK。本地代码�
 
 使用 Skill 生成或调试代码前，建议先确认 PyTRIO SDK 为最新版：未锁定依赖时执行 `python -m pip install --upgrade pytrio`，再用 `python -c 'from importlib.metadata import version; print(version("pytrio"))'` 记录实际版本。若项目的 `pyproject.toml`、requirements 或 lockfile 已固定 PyTRIO 版本，不要擅自升级；应以项目锁定版本为准，并检查该版本的 API 签名。
 
+使用训练任务名称和说明、设置 LoRA `rank=128` 或从 Sampler 权重开始训练时，需要 `pytrio>=0.2.12`。旧版出现 `rank must be in [4, 64]` 时，先检查 SDK 版本。
+
+创建训练任务时，建议在创建 trainer 的方法中填写可选的 `display_name` 和 `description`。名称写明任务和阶段（如 `gsm8k-grpo`），说明记录本次训练的数据和目的，方便在工作区识别实验。
+
 ## 使用定位
 
 PyTRIO 代码通常由本地 Python 负责数据准备、训练循环和实验记录，由 PyTRIO 服务负责模型前向、反向、优化器更新和权重保存。
@@ -75,7 +79,7 @@ PyTRIO 代码通常由本地 Python 负责数据准备、训练循环和实验�
 | 接入 HuggingFace datasets | `references/doc-index.md` -> HuggingFace datasets |
 | 编写推理或采样代码 | `references/doc-index.md` -> 推理、SamplingClient、SamplingParams |
 | 保存或公开权重、用他人公开的 Sampler 推理、将 Train 转为 Sampler | `references/checkpoints.md` |
-| 基于公开 Train 开始新一轮 SFT / RL | `references/checkpoints.md`；SFT 见 `examples/sft_from_public_checkpoint.py` |
+| 基于公开 Train 或 Sampler 开始新一轮 SFT / RL | `references/checkpoints.md`；SFT 见 `examples/sft_from_public_checkpoint.py` |
 | 从 Train checkpoint 恢复模型和优化器 | `references/checkpoints.md` -> 恢复优化器 |
 | 使用 OpenAI 兼容 API | `references/doc-index.md` -> OpenAI API |
 | 配置环境变量 / 排查登录或 endpoint 问题 | `references/doc-index.md` -> 环境变量配置 |
@@ -114,7 +118,7 @@ PyTRIO 代码通常由本地 Python 负责数据准备、训练循环和实验�
 - Custom loss 回调中不要采样、访问网络或调用其他 PyTRIO client。异步版第一次 `await` 返回 `APIFuture`，第二次 `await` 才等待远程任务完成。
 - DPO 使用 `forward_backward_custom(data, loss_fn)` 完成 pairwise objective；不要用 `cross_entropy` 或 `importance_sampling` 代替。
 - DPO batch 保持 `[chosen_0, rejected_0, chosen_1, rejected_1, ...]` 顺序，reference logprobs 要提前计算并通过闭包传给 custom loss。
-- 用 `save_state()` 保存可继续训练的 Train checkpoint，用 `save_weights_for_sampler()` 保存推理用的 Sampler。使用公开权重时，从详情页复制 `trio://` 路径，按 `references/checkpoints.md` 选择加载方法。
+- 用 `save_state()` 保存包含权重和优化器状态的 Train checkpoint，用 `save_weights_for_sampler()` 保存可用于推理或以新优化器开始训练的 Sampler。使用公开权重时，从详情页复制 `trio://` 路径，按 `references/checkpoints.md` 选择加载方法。
 - 模型名优先使用当前官方文档或 `client.get_supported_models()` 返回值，不要硬编码旧模型名。
 - 训练脚本建议默认接入 SwanLab。SFT 记录 loss；Decision Model 记录按监督位置归一化的 loss、supervised tokens，并单独评测 Accuracy、ECE、Brier；Vision GRPO 记录 reward、format rate、degenerate group 比例、completion 长度和 trainer metrics；GRPO 记录 reward、degenerate group 比例和 trainer metrics；OPD/OPSD 记录 reverse KL、completion token 数和 trainer metrics；Search-R1 记录 format、search success/error、turns 和 search calls；ReTool 记录 tool-call、sandbox 与轨迹指标；DAPO 记录候选/有效组、token 利用率和 refill 时间；GSPO 记录 sequence ratio、clip 与原始分母；ALFWorld 记录成功率、非法动作、环境步数和 prefill/训练成本；DPO 记录 loss、accuracy、margin、chosen/rejected reward。
 
