@@ -9,7 +9,7 @@
 | 示例 | 适用场景 | 重点参考 |
 |---|---|---|
 | `examples/quickstart_sft.py` | 最小 SFT、第一次跑通训练、保存权重后推理 | `Datum` 构造、prompt masking、`forward_backward`、`optim_step`、`save_weights_for_sampler` |
-| `examples/sft_from_public_checkpoint.py` | 用他人公开的 Train 权重开始 SFT | 加载权重、更新一步、保存新的 Train 和 Sampler |
+| `examples/sft_from_public_checkpoint.py` | 用他人公开的 Train 或 Sampler 权重开始 SFT | 加载权重、更新一步、保存新的 Train 和 Sampler |
 | `examples/chat-huanhuan.py` | 真实角色微调、同步 SFT、SwanLab 记录 | JSON 数据集处理、chat template、逐 batch 记录 loss、训练前后推理对比 |
 | `examples/chat-huanhuan-async.py` | 异步 SFT、异步提交 batch、异步记录 SwanLab | `forward_backward_async`、`optim_step_async`、`asyncio.create_task`、后台 loss 计算和日志记录 |
 | `examples/sft-distill-conversation.py` | 多轮对话 SFT 蒸馏、conversation-mask | assistant-only loss mask、reasoning 数据过滤、多轮 ChatML 拼接 |
@@ -28,7 +28,7 @@
 | 能力 | 本地说明 |
 |---|---|
 | CLI、工作区资源和批量推理 | `references/cli.md` |
-| 公开权重、推理、续训和 Train 转 Sampler | `references/checkpoints.md` |
+| 从 Train 或 Sampler 开始训练、恢复优化器、推理和 Train 转 Sampler | `references/checkpoints.md` |
 | SFT | `references/sft.md` |
 | Decision Model / PyTRIO-Jev / 固定候选决策 | `references/decision-model.md` |
 | 多模态推理 / 多模态 SFT / Vision GRPO | `references/vision.md` |

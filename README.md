@@ -11,7 +11,7 @@
 <h1><a href="https://pytrio.com/">PyTRIO.skill</a></h1>
 
 
-> 让 Agent 使用 PyTRIO 写训练和推理代码，通过 `trio` CLI 管理工作区、提交批量推理，也可以用他人公开的权重开始自己的 SFT 或 RL。
+> 让 Agent 使用 PyTRIO 写训练和推理代码，通过 `trio` CLI 管理工作区、提交批量推理，也可以用他人公开的 Train 或 Sampler 权重开始自己的 SFT 或 RL。
 
 [![PyTRIO 官网](https://img.shields.io/badge/PyTRIO-官网-fc4547)](https://pytrio.cn/)
 [![PyTRIO Docs](https://img.shields.io/badge/PyTRIO-官方文档-ff6b57)](https://docs.pytrio.com)
@@ -125,7 +125,7 @@ skills/
 | `references/dpo.md` | DPO chosen/rejected 偏好训练、reference logprob、pairwise loss |
 | `references/chat-huanhuan.md` | Chat-甄嬛案例、同步/异步 SFT、SwanLab 记录模式 |
 | `examples/quickstart_sft.py` | 最小 SFT 训练、保存权重、推理示例 |
-| `examples/sft_from_public_checkpoint.py` | 从公开 Train 加载权重，用自己的问答更新一步并保存 Train 和 Sampler |
+| `examples/sft_from_public_checkpoint.py` | 从公开 Train 或 Sampler 加载权重，用自己的问答更新一步并保存 Train 和 Sampler |
 | `examples/chat-huanhuan.py` | 带 SwanLab 记录的同步 SFT 示例 |
 | `examples/chat-huanhuan-async.py` | 带 SwanLab 记录的异步 SFT 示例 |
 | `examples/sft-distill-conversation.py` | 多轮对话 SFT 蒸馏示例 |
@@ -142,7 +142,7 @@ skills/
 ### CLI 与公开权重
 
 - **“列出我的工作区里可以继续训练的权重。”** 用 `trio --format json checkpoint list` 查询，筛选 `checkpoint_type` 为 `training` 的记录。[CLI 用法](skills/pytrio-skill/references/cli.md)
-- **“从这个公开权重开始，用我的问答样本做 SFT。”** 把 Train 权重的分享链接和问答样本发给 Agent。示例从公开权重训练一步，分别保存续训和推理用的权重。[公开权重用法](skills/pytrio-skill/references/checkpoints.md) · [单步训练示例](skills/pytrio-skill/examples/sft_from_public_checkpoint.py)
+- **“从这个公开权重开始，用我的问答样本做 SFT。”** 把 Train 或 Sampler 权重的分享链接和问答样本发给 Agent。示例从公开权重训练一步，分别保存 Train 和 Sampler。[公开权重用法](skills/pytrio-skill/references/checkpoints.md) · [单步训练示例](skills/pytrio-skill/examples/sft_from_public_checkpoint.py)
 
 ### SFT
 
